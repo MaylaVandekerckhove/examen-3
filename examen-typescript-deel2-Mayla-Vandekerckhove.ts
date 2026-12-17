@@ -1,6 +1,6 @@
 // Examen TypeScript, deel 2: praktijk
-// Naam:
-// Datum:
+// Naam: Mayla Vandekerckhove
+// Datum: 12/12/26
 //
 // Hernoem dit bestand naar examen-typescript-deel2-voornaam-familienaam.ts
 //
@@ -178,19 +178,104 @@ function stuksPerKlant(lijst: Bestelling[]): Map<string, number> {
 // ---------- Deel C: Klassen ----------
 
 // C1: MenuItem en Gerecht
+abstract class MenuItem {
+  naam: string;
+  protected basisprijs: number;
+
+  constructor(naam: string, basisprijs: number) {
+    this.naam = naam;
+    this.basisprijs = basisprijs;
+  }
+
+  abstract prijs(): number;
+
+  toString(): string {
+    return `${this.naam}: €${this.prijs().toFixed(2)}`;
+  }
+}
+
+class Gerecht extends MenuItem {
+  private sauzen: string[];
+
+  constructor(naam: string, basisprijs: number, sauzen: string[]) {
+    super(naam, basisprijs);
+    this.sauzen = sauzen;
+  }
+
+  override prijs(): number {
+    return this.basisprijs + this.sauzen.length * 0.8;
+  }
+}
 
 // C2: Drank
+class Drank extends MenuItem {
+  private statiegeld: boolean;
+
+  constructor(naam: string, basisprijs: number, statiegeld: boolean) {
+    super(naam, basisprijs);
+    this.statiegeld = statiegeld;
+  }
+
+  override prijs(): number {
+    return this.statiegeld ? this.basisprijs + 0.25 : this.basisprijs;
+  }
+
+  override toString(): string {
+    return this.statiegeld
+      ? `${super.toString()} (incl. statiegeld)`
+      : super.toString();
+  }
+}
 
 // C3: Menukaart
+class Menukaart {
+  private items: MenuItem[] = [];
+
+  voegToe(item: MenuItem): void {
+    this.items.push(item);
+  }
+
+  aantal(): number {
+    return this.items.length;
+  }
+
+  totaal(): number {
+    return this.items.reduce((som, item) => som + item.prijs(), 0);
+  }
+
+  duurste(): MenuItem | undefined {
+    let duurste: MenuItem | undefined = undefined;
+    for (const item of this.items) {
+      if (duurste === undefined || item.prijs() > duurste.prijs()) {
+        duurste = item;
+      }
+    }
+    return duurste;
+  }
+
+  namen(): string[] {
+    return this.items
+      .map((item) => item.naam)
+      .sort((a, b) => a.localeCompare(b, "nl"));
+  }
+}
 
 // ---------- Deel D: Toelichting (schrijf je antwoorden als commentaar) ----------
 
 // D1: AI-logboek
-// Prompt 1:
-// Wat ik met het antwoord deed:
+// Prompt 1: "ga in deze map te werk, volg de regels in het bestand (verander dus niets in de al
+//   bestaande code)"
+// Wat ik met het antwoord deed: overgenomen. De AI vulde alleen de lege plaatsen onder A1 t.e.m. C3
+//   in en liet de gegevens en testblokken staan. Achteraf bleek dat de lijst bestellingen toch anders
+//   opgemaakt was (door Format on Save in mijn editor); die heb ik laten terugzetten naar het
+//   origineel, omdat de opgave zegt dat de gegevens niet mogen wijzigen.
 //
-// Prompt 2:
-// Wat ik met het antwoord deed:
+// Prompt 2: "zorg dat alles volgens de regels in deze cursus is gemaakt" (met mijn samenvattingen
+//   van de cursus en de PDF van hoofdstuk 7)
+// Wat ik met het antwoord deed: aangepast. De klassen zijn herschreven zoals in H7/H8 (eigenschappen
+//   en constructor, override bij prijs()) en namen() gebruikt localeCompare(b, "nl") zoals in 5.7.
+//   toSorted uit de cursus heb ik verworpen: met --target es2022 geeft dat fout TS2550, en sort op
+//   een nieuwe lijst uit filter/map laat de originele lijst toch heel.
 
 // D2a:
 //
@@ -213,9 +298,13 @@ console.log("B1c:", beschrijf({ soort: "bon", code: "KERMIS", waarde: 5 }, 12));
 console.log("B2:", omzetPerCategorie(bestellingen));
 console.log("B3a:", aantalKlanten(bestellingen));
 const perKlant = stuksPerKlant(bestellingen);
-console.log("B3b:", perKlant.get("Lotte"), perKlant.get("Sam"), perKlant.has("Mila"));
+console.log(
+  "B3b:",
+  perKlant.get("Lotte"),
+  perKlant.get("Sam"),
+  perKlant.has("Mila"),
+);
 
-/*
 console.log("--- Deel C ---");
 const friet = new Gerecht("Friet groot", 4.5, ["mayo", "stoofvleessaus"]);
 const cola = new Drank("Cola", 2.5, true);
@@ -232,6 +321,5 @@ console.log("C3b:", kaart.aantal(), kaart.totaal());
 const top = kaart.duurste();
 console.log("C3c:", top === undefined ? "leeg" : top.toString());
 console.log("C3d:", kaart.namen());
-*/
 
 export {};
