@@ -277,9 +277,13 @@ class Menukaart {
    toSorted uit de cursus heb ik verworpen: met --target es2022 geeft dat fout TS2550, en sort op
    een nieuwe lijst uit filter/map laat de originele lijst toch heel.
 
-// D2a:
-//
-// D2b:
+D2a:
+  Betaling is een union van 3 objecttypes, en elk type heeft een eigen vaste waarde voor soort: "cash", "kaart" of "bon".
+  In beschrijf doet de switch (betaling.soort) aan narrowing.
+  Daardoor weet de compiler dat laatste4 daar zeker bestaat
+D2b:
+  MenuItem is als abstract gedeclareerd, met een abstracte methode prijs() zonder uitwerking
+  Een MenuItem op zich zou dus geen prijs kunnen berekenen. daarom mag je alleen objecten maken van subklassen die prijs() wel uitwerken.
 */
 // ---------- Testblokken ----------
 // Haal de commentaartekens /* en */ rond een testblok weg zodra je dat deel af hebt.
