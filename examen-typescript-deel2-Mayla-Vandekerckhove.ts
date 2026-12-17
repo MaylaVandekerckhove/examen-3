@@ -262,25 +262,25 @@ class Menukaart {
 
 // ---------- Deel D: Toelichting (schrijf je antwoorden als commentaar) ----------
 
-// D1: AI-logboek
-// Prompt 1: "ga in deze map te werk, volg de regels in het bestand (verander dus niets in de al
-//   bestaande code)"
-// Wat ik met het antwoord deed: overgenomen. De AI vulde alleen de lege plaatsen onder A1 t.e.m. C3
-//   in en liet de gegevens en testblokken staan. Achteraf bleek dat de lijst bestellingen toch anders
-//   opgemaakt was (door Format on Save in mijn editor); die heb ik laten terugzetten naar het
-//   origineel, omdat de opgave zegt dat de gegevens niet mogen wijzigen.
-//
-// Prompt 2: "zorg dat alles volgens de regels in deze cursus is gemaakt" (met mijn samenvattingen
-//   van de cursus en de PDF van hoofdstuk 7)
-// Wat ik met het antwoord deed: aangepast. De klassen zijn herschreven zoals in H7/H8 (eigenschappen
-//   en constructor, override bij prijs()) en namen() gebruikt localeCompare(b, "nl") zoals in 5.7.
-//   toSorted uit de cursus heb ik verworpen: met --target es2022 geeft dat fout TS2550, en sort op
-//   een nieuwe lijst uit filter/map laat de originele lijst toch heel.
+/* D1: AI-logboek
+ Prompt 1: "ga in deze map te werk, volg de regels in het bestand (verander dus niets in de al
+   bestaande code)"
+   Wat ik met het antwoord deed: overgenomen. De AI vulde alleen de lege plaatsen onder A1 t.e.m. C3
+   in en liet de gegevens en testblokken staan. Achteraf bleek dat de lijst bestellingen toch anders
+   opgemaakt was (door Format on Save in mijn editor); die heb ik laten terugzetten naar het
+   origineel, omdat de opgave zegt dat de gegevens niet mogen wijzigen.
+
+ Prompt 2: "zorg dat alles volgens de regels in deze cursus is gemaakt" (met mijn samenvattingen
+   van de cursus en de PDF van hoofdstuk 7)
+   Wat ik met het antwoord deed: aangepast. De klassen zijn herschreven zoals in H7/H8 (eigenschappen
+   en constructor, override bij prijs()) en namen() gebruikt localeCompare(b, "nl") zoals in 5.7.
+   toSorted uit de cursus heb ik verworpen: met --target es2022 geeft dat fout TS2550, en sort op
+   een nieuwe lijst uit filter/map laat de originele lijst toch heel.
 
 // D2a:
 //
 // D2b:
-
+*/
 // ---------- Testblokken ----------
 // Haal de commentaartekens /* en */ rond een testblok weg zodra je dat deel af hebt.
 
