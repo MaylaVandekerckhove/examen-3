@@ -1,6 +1,6 @@
 // Examen TypeScript, deel 2: praktijk
 // Naam: Mayla Vandekerckhove
-// Datum: 12/12/26
+// Datum: 17/12/26
 //
 // Hernoem dit bestand naar examen-typescript-deel2-voornaam-familienaam.ts
 //
@@ -282,6 +282,7 @@ D2a:
   In beschrijf doet de switch (betaling.soort) aan narrowing.
   Daardoor weet de compiler dat laatste4 daar zeker bestaat
 D2b:
+  typescript geeft de fout melding: TS2511: Cannot create an instance of an abstract class.
   MenuItem is als abstract gedeclareerd, met een abstracte methode prijs() zonder uitwerking
   Een MenuItem op zich zou dus geen prijs kunnen berekenen. daarom mag je alleen objecten maken van subklassen die prijs() wel uitwerken.
 */
