@@ -280,7 +280,7 @@ class Menukaart {
 D2a:
   Betaling is een union van 3 objecttypes, en elk type heeft een eigen vaste waarde voor soort: "cash", "kaart" of "bon".
   In beschrijf doet de switch (betaling.soort) aan narrowing.
-  Daardoor weet de compiler dat laatste4 daar zeker bestaat
+  Daardoor weet de compiler dat laatste4 bij kaart zeker bestaat.
 D2b:
   typescript geeft de fout melding: TS2511: Cannot create an instance of an abstract class.
   MenuItem is als abstract gedeclareerd, met een abstracte methode prijs() zonder uitwerking
