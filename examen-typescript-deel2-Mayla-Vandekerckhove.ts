@@ -131,10 +131,49 @@ function label(b: Bestelling): string {
 // ---------- Deel B: Unions, Record, Set en Map ----------
 
 // B1: type Betaling en functie beschrijf
+type Betaling =
+  | { soort: "cash"; ontvangen: number }
+  | { soort: "kaart"; laatste4: string }
+  | { soort: "bon"; code: string; waarde: number };
+
+function beschrijf(betaling: Betaling, teBetalen: number): string {
+  switch (betaling.soort) {
+    case "cash":
+      return `cash: €${(betaling.ontvangen - teBetalen).toFixed(2)} terug`;
+    case "kaart":
+      return `kaart eindigend op ${betaling.laatste4}: €${teBetalen.toFixed(2)}`;
+    case "bon":
+      return `bon ${betaling.code}: nog €${(teBetalen - betaling.waarde).toFixed(2)} te betalen`;
+  }
+}
 
 // B2: omzetPerCategorie
+function omzetPerCategorie(lijst: Bestelling[]): Record<Categorie, number> {
+  const resultaat: Record<Categorie, number> = { friet: 0, snack: 0, drank: 0 };
+  for (const b of lijst) {
+    if (b.betaald) {
+      resultaat[b.categorie] += bedrag(b);
+    }
+  }
+  return resultaat;
+}
 
 // B3: aantalKlanten en stuksPerKlant
+function aantalKlanten(lijst: Bestelling[]): number {
+  const klanten = new Set<string>();
+  for (const b of lijst) {
+    klanten.add(b.klant);
+  }
+  return klanten.size;
+}
+
+function stuksPerKlant(lijst: Bestelling[]): Map<string, number> {
+  const perKlant = new Map<string, number>();
+  for (const b of lijst) {
+    perKlant.set(b.klant, (perKlant.get(b.klant) ?? 0) + b.aantal);
+  }
+  return perKlant;
+}
 
 // ---------- Deel C: Klassen ----------
 
@@ -167,7 +206,6 @@ console.log("A4:", omzet(bestellingen));
 console.log("A5a:", label(bestellingen[0]));
 console.log("A5b:", label(bestellingen[1]));
 
-/*
 console.log("--- Deel B ---");
 console.log("B1a:", beschrijf({ soort: "cash", ontvangen: 20 }, 12.5));
 console.log("B1b:", beschrijf({ soort: "kaart", laatste4: "4417" }, 9));
@@ -176,7 +214,6 @@ console.log("B2:", omzetPerCategorie(bestellingen));
 console.log("B3a:", aantalKlanten(bestellingen));
 const perKlant = stuksPerKlant(bestellingen);
 console.log("B3b:", perKlant.get("Lotte"), perKlant.get("Sam"), perKlant.has("Mila"));
-*/
 
 /*
 console.log("--- Deel C ---");
